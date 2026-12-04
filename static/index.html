@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FraudLens | Bayesian Fraud Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">F</div><div><b>fraud<span>lens</span></b><small>PROBABILISTIC LAB</small></div></div>
+  <div class="side-label">WORKSPACE</div>
+  <a class="nav active" href="#overview"><span>◈</span> Overview</a>
+  <a class="nav" href="#network"><span>⌘</span> Bayesian network</a>
+  <a class="nav" href="#parameters"><span>☷</span> Model parameters</a>
+  <a class="nav" href="#results"><span>◉</span> Inference results</a>
+  <div class="sidebar-bottom"><div class="status-dot"></div><span>LOCAL MODEL</span><small>v1.0.0</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">RISK ANALYTICS <span>/</span> CREDIT CARD</div><h1>Fraud detection model</h1><p>Explore how transaction signals change the probability of fraud.</p></div><div class="top-right"><span class="live"><i></i> ENGINE READY</span><div class="avatar">AD</div></div></header>
+<section class="hero" id="overview">
+ <div class="hero-copy"><div class="kicker">BAYESIAN INFERENCE <span>•</span> BINARY CLASSIFICATION</div><h2>Make uncertainty<br><em>measurable.</em></h2><p>A transparent Bayesian network connects transaction signals to a review decision. Adjust assumptions, run inference, and inspect how each probability moves.</p><a href="#network" class="text-link">Explore the network <b>↘</b></a></div>
+ <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="core"><span> P(F) </span><b>02%</b><small>PRIOR RISK</small></div><div class="node n1">A</div><div class="node n2">L</div><div class="node n3">D</div><div class="node n4">R</div></div>
+</section>
+<section class="section" id="network">
+ <div class="section-head"><div><div class="eyebrow">01 / MODEL STRUCTURE</div><h2>Bayesian network</h2><p>Directed edges represent conditional dependencies.</p></div><span class="tag">5 NODES · 4 PARENT LINKS</span></div>
+ <div class="network-card"><div class="network-toolbar"><span><i class="green-dot"></i> LIVE GRAPH</span><span>Binary random variables</span></div>
+ <svg id="networkSvg" viewBox="0 0 900 310" role="img" aria-label="Bayesian network graph">
+ <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#8a9caa"/></marker></defs>
+ <g class="edges">
+ <path d="M190 150 C260 150 265 62 350 62"/><path d="M190 150 C260 150 265 125 350 125"/><path d="M190 150 C260 150 265 205 350 205"/>
+ <path d="M190 150 C420 150 500 150 675 150"/>
+ <path d="M460 62 C560 62 565 125 675 150"/><path d="M460 125 L675 150"/><path d="M460 205 C560 205 565 175 675 150"/>
+ </g>
+ <g class="node-group" data-node="F" transform="translate(105 150)"><circle r="49" class="fraud-node"/><text y="-3">F</text><text y="17" class="sub">FRAUD</text></g>
+ <g class="node-group" data-node="A" transform="translate(405 62)"><circle r="37"/><text y="-2">A</text><text y="16" class="sub">HIGH AMOUNT</text></g>
+ <g class="node-group" data-node="L" transform="translate(405 125)"><circle r="37"/><text y="-2">L</text><text y="16" class="sub">ODD LOCATION</text></g>
+ <g class="node-group" data-node="D" transform="translate(405 205)"><circle r="37"/><text y="-2">D</text><text y="16" class="sub">NEW DEVICE</text></g>
+ <g class="node-group" data-node="R" transform="translate(735 150)"><circle r="49" class="review-node"/><text y="-3">R</text><text y="17" class="sub">FLAGGED</text></g>
+ </svg>
+ <div class="graph-legend"><span><i class="legend-f"></i> Fraud state</span><span><i class="legend-e"></i> Evidence variables</span><span><i class="legend-r"></i> Review outcome</span><span class="graph-note">Hover a node to inspect its meaning</span></div>
+ <div class="node-info" id="nodeInfo"><b>F — Fraudulent transaction</b><span>Root node. Its prior probability is the baseline fraud rate before observing evidence.</span></div>
+ </div>
+ <div class="formula"><span>JOINT DISTRIBUTION</span><code>P(F,A,L,D,R) = P(F) · P(A|F) · P(L|F) · P(D|F) · P(R|F,A,L,D)</code></div>
+</section>
+<section class="section" id="parameters">
+ <div class="section-head"><div><div class="eyebrow">02 / ASSUMPTIONS</div><h2>Model parameters</h2><p>Change any probability to test a different scenario.</p></div><button class="btn ghost" id="resetBtn">↺ Restore defaults</button></div>
+ <div class="parameter-layout">
+  <div class="param-main">
+   <div class="param-card"><div class="param-title"><div><span class="param-icon purple">F</span><b>Fraud prior</b></div><small>BASE RATE</small></div><div class="param-row"><label for="prior">P(F = 1)</label><div class="number-wrap"><input id="prior" type="number" min="0" max="1" step="0.001"><span>0–1</span></div></div><input id="priorRange" class="range" type="range" min="0" max="1" step="0.001"><p class="hint">Baseline probability that a randomly selected transaction is fraudulent.</p></div>
+   <div class="param-card"><div class="param-title"><div><span class="param-icon blue">A</span><b>Unusually high amount</b></div><small>LIKELIHOOD</small></div><div class="two-col"><div class="field"><label>P(A=1 | F=1)</label><input id="p_high_given_fraud" type="number" min="0" max="1" step=".001"></div><div class="field"><label>P(A=1 | F=0)</label><input id="p_high_given_legit" type="number" min="0" max="1" step=".001"></div></div><p class="hint">How often high amounts occur in fraudulent vs legitimate transactions.</p></div>
+   <div class="param-card"><div class="param-title"><div><span class="param-icon blue">L</span><b>Unusual location</b></div><small>LIKELIHOOD</small></div><div class="two-col"><div class="field"><label>P(L=1 | F=1)</label><input id="p_location_given_fraud" type="number" min="0" max="1" step=".001"></div><div class="field"><label>P(L=1 | F=0)</label><input id="p_location_given_legit" type="number" min="0" max="1" step=".001"></div></div><p class="hint">How often location anomalies occur in fraudulent vs legitimate transactions.</p></div>
+   <div class="param-card"><div class="param-title"><div><span class="param-icon blue">D</span><b>Unfamiliar device</b></div><small>LIKELIHOOD</small></div><div class="two-col"><div class="field"><label>P(D=1 | F=1)</label><input id="p_device_given_fraud" type="number" min="0" max="1" step=".001"></div><div class="field"><label>P(D=1 | F=0)</label><input id="p_device_given_legit" type="number" min="0" max="1" step=".001"></div></div><p class="hint">How often an unfamiliar device is seen in fraudulent vs legitimate transactions.</p></div>
+  </div>
+  <div class="cpt-card"><div class="cpt-head"><div><b>Flagging probability table</b><p>P(R=1 | F,A,L,D)</p></div><span class="tag">16 VALUES</span></div><div class="cpt-intro">Set the probability that a transaction is flagged for each combination of fraud state and observed signals.</div><div class="table-scroll"><table id="cptTable"><thead><tr><th>F</th><th>A</th><th>L</th><th>D</th><th>P(Flag)</th></tr></thead><tbody></tbody></table></div><div class="cpt-foot">1 = yes / present &nbsp; · &nbsp; 0 = no / absent</div></div>
+ </div>
+ <div class="run-row"><div><b>Ready to calculate?</b><span>Inference is computed from all 32 joint states.</span></div><button class="btn primary" id="runBtn">Run inference <b>→</b></button></div>
+ <div id="error" class="error" hidden></div>
+</section>
+<section class="section results-section" id="results">
+ <div class="section-head"><div><div class="eyebrow">03 / POSTERIOR PROBABILITIES</div><h2>Inference results</h2><p>Exact conditional probabilities from the current network parameters.</p></div><span class="tag result-tag" id="resultStatus">DEFAULT MODEL</span></div>
+ <div class="results-grid">
+  <article class="result-card"><div class="result-top"><span class="result-index">01</span><span class="result-context">GIVEN FLAGGED</span></div><h3>Fraud given review</h3><div class="result-math">P(F=1 | R=1)</div><div class="result-value" id="r1">—<small>%</small></div><div class="meter"><i id="bar1"></i></div><p>Among transactions flagged for review, what fraction are expected to be fraudulent?</p></article>
+  <article class="result-card featured"><div class="result-top"><span class="result-index">02</span><span class="result-context">ALL THREE SIGNALS</span></div><h3>Fraud given risk signals</h3><div class="result-math">P(F=1 | A=1,L=1,D=1)</div><div class="result-value" id="r2">—<small>%</small></div><div class="meter"><i id="bar2"></i></div><p>Probability of fraud when amount, location, and device are all suspicious.</p></article>
+  <article class="result-card"><div class="result-top"><span class="result-index">03</span><span class="result-context">LEGITIMATE + SIGNALS</span></div><h3>Flagged but legitimate</h3><div class="result-math">P(R=1 | F=0,A=1,D=1)</div><div class="result-value" id="r3">—<small>%</small></div><div class="meter"><i id="bar3"></i></div><p>For a legitimate transaction with a high amount and unfamiliar device, chance of review.</p></article>
+ </div>
+ <div class="method-card"><div class="method-icon">∑</div><div><b>How the calculation works</b><p>The backend enumerates every combination of the five binary variables and calculates its joint probability. Conditional probabilities are obtained by summing compatible joint states and dividing numerator by evidence probability. For result 03, the unknown location variable is summed over both possible states.</p></div></div>
+</section>
+<footer><span>FRAUDLENS <b>·</b> BAYESIAN NETWORK LAB</span><span>Illustrative data · Not for live banking decisions</span></footer>
+</main></div>
+<script src="/static/app.js"></script>
+</body></html>
